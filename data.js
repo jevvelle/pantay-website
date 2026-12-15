@@ -4,20 +4,34 @@ window.PANTAY_YOUTUBE_CHANNEL = "https://www.youtube.com/@pantaytayo";   /* TODO
 window.PANTAY_HOME_VIDEO_ID = "";        /* TODO: YouTube video ID for the homepage, e.g. "dQw4w9WgXcQ" */
 /* Map: region codes lit for volunteers, and partner orgs with their region code.
    Codes: I, CAR, II, III, NCR, IV-A, MIMAROPA, V, VI, VII, VIII, IX, X, XI, XII, XIII, BARMM */
-/* TRIAL DATA: replace with real regions and orgs. */
+/* orgs: real PANTAY Network list. volunteers: still TRIAL DATA, replace with the real regions. Add url:"https://..." to an org to make its card a link. */
 window.PANTAY_MAP = {
   volunteers: ["I","III","NCR","IV-A","V","VI","VII","X","XI"],
   orgs: [
-    {name:"Sample Organization 1", region:"NCR", url:"#"},
-    {name:"Sample Organization 2", region:"NCR", url:"#"},
-    {name:"Sample Organization 3", region:"III", url:"#"},
-    {name:"Sample Organization 4", region:"IV-A", url:"#"},
-    {name:"Sample Organization 5", region:"VII", url:"#"},
-    {name:"Sample Organization 6", region:"VII", url:"#"},
-    {name:"Sample Organization 7", region:"VI", url:"#"},
-    {name:"Sample Organization 8", region:"XI", url:"#"},
-    {name:"Sample Organization 9", region:"X", url:"#"},
-    {name:"Sample Organization 10", region:"I", url:"#"}
+    {name:"CvSU Pride", region:"IV-A", logo:"assets/orgs/cvsu-pride.png"},
+    {name:"Family Planning Organization of the Philippines (FPOP)-Cavite Chapter", region:"IV-A"},
+    {name:"Kabataan sa Kartilya ng Katipunan", region:"IV-A"},
+    {name:"UPLB Babaylan", region:"IV-A", logo:"assets/orgs/uplb-babaylan.png"},
+    {name:"Volunteer Educator Organization (VEO)", region:"IV-A", logo:"assets/orgs/veo.png"},
+    {name:"Angat Kabataan Valenzuela", region:"NCR"},
+    {name:"ANGAT Lahat - Malabon", region:"NCR"},
+    {name:"Kaya Natin Youth - Manila", region:"NCR"},
+    {name:"KNY Manila", region:"NCR"},
+    {name:"MALAYA Pride", region:"NCR"},
+    {name:"Pasiglaban Kabataan, Inc.", region:"NCR", logo:"assets/orgs/pasiglaban-kabataan.png"},
+    {name:"Potrero United Youth Organization", region:"NCR"},
+    {name:"PUP KASARIANLAN", region:"NCR"},
+    {name:"Saliwindakan", region:"NCR"},
+    {name:"Society Education, Culture, and Arts Organization (SECA)", region:"NCR"},
+    {name:"Spaces for Women’s Art and Narratives (SWAN)", region:"NCR", logo:"assets/orgs/swan.png"},
+    {name:"Tara Kabataan", region:"NCR"},
+    {name:"UDM-Bahaghari Organization", region:"NCR"},
+    {name:"UP Babaylan", region:"NCR", logo:"assets/orgs/up-babaylan.png"},
+    {name:"UP CMC Graduate Students' Association", region:"NCR"},
+    {name:"YACAL Pilipinas", region:"NCR", logo:"assets/orgs/yacal-pilipinas.png"},
+    {name:"BulSU Bahaghari", region:"III"},
+    {name:"BulSU Maharlika", region:"III"},
+    {name:"Swayam - Philippines", region:"III"}
   ]
 };
 window.PANTAY_ARTICLES = [

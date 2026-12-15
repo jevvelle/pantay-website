@@ -103,23 +103,46 @@
       if (!src && a.url && /^https?:/.test(a.url) && !/facebook\.com|fb\.com/.test(a.url)) { const og = await ogImage(a.url); if (og) src = await probe(og); }
       if (src) { im.referrerPolicy = 'no-referrer'; im.onload = () => ph.classList.add('has'); im.src = src; }
     };
+    /* Full stories open in a dialog so every card stays the same size */
+    const dlg = document.createElement('dialog'); dlg.className = 'story-dlg';
+    dlg.innerHTML = '<div class="sd-in"><button type="button" class="sd-x" aria-label="Close">×</button><div class="sd-body"></div></div>';
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    $('.sd-x', dlg).addEventListener('click', () => dlg.close());
+    let opener = null;
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('dlg-open'); if (opener) opener.focus(); });
+    const openStory = (a, from) => {
+      opener = from || null;
+      let h = '<p class="cat">' + a.kicker + '</p><h2>' + a.title + '</h2>';
+      if (a.period) h += '<p class="meta">' + a.period + '</p>';
+      (a.meta || []).forEach(m => h += '<p class="meta">' + m + '</p>');
+      if (a.sub) h += '<p class="sub">' + a.sub + '</p>';
+      h += a.body.map(p => '<p>' + p + '</p>').join('');
+      $('.sd-body', dlg).innerHTML = h; $('.sd-in', dlg).scrollTop = 0;
+      document.documentElement.classList.add('dlg-open'); dlg.showModal();
+    };
+    const byId = {};
     items.forEach(a => {
+      byId[a.id] = a;
       const el = document.createElement('article');
       el.className = 'story'; el.id = a.id; el.dataset.cat = a.cat;
       const kind = KIND[a.cat].toUpperCase(), n = hash(a.id), c = [0, 1, 2].map(i => PAL[(n + i * 2 + i) % 6]);
+      const ext = a.url && a.url.startsWith('http');
       let h = '<div class="ph" style="--c1:' + c[0] + ';--c2:' + c[1] + ';--c3:' + c[2] + '"><span class="phk">' + a.kicker + '</span><img alt="" loading="lazy"></div>';
       h += '<p class="cat">' + kind + '</p><h3>' + a.title + '</h3>';
       if (a.date) h += '<p class="meta">' + fmt(a.date) + '</p>';
       else if (a.period) h += '<p class="meta">' + a.period + '</p>';
-      (a.meta || []).forEach(m => h += '<p class="meta">' + m + '</p>');
       if (a.sub) h += '<p class="' + (a.cat === 'highlights' ? 'sub' : 'desc') + '">' + a.sub + '</p>';
-      if (a.body && a.body.length) h += '<details><summary>Read the full story</summary>' + a.body.map(p => '<p>' + p + '</p>').join('') + '</details>';
-      if (a.url) h += '<a class="more-link" href="' + a.url + '"' + (a.url.startsWith('http') ? ' target="_blank" rel="noopener">' + (a.ctaLabel || 'Read more') + ' ↗<span class="sr"> (opens in a new tab)</span>' : '>' + (a.ctaLabel || 'Read more')) + '</a>';
-      if (a.cat === 'highlights' && !(a.body && a.body.length)) h += '<p class="note">Write-up coming soon.</p>';
+      h += '<div class="cta-row">';
+      if (a.body && a.body.length) h += '<button type="button" class="more-link" data-open="' + a.id + '">Read the full story</button>';
+      else if (a.url) h += '<a class="more-link" href="' + a.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (a.ctaLabel || 'Read more') + (ext ? ' ↗<span class="sr"> (opens in a new tab)</span>' : '') + '</a>';
+      else h += '<span class="soon">Write-up coming soon</span>';
+      h += '</div>';
       el.innerHTML = h;
       feed.appendChild(el);
       if (a.cat !== 'projects') loadPhoto(a, el.querySelector('.ph'), el.querySelector('.ph img'));
     });
+    feed.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openStory(byId[b.dataset.open], b); });
 
     const chips = $$('.filter [data-f]'), head = $('#feedh');
     const NAMES = { all: 'All', projects: 'Projects', highlights: 'Highlights', insights: 'Insights', news: 'News' };
@@ -133,7 +156,7 @@
     apply(NAMES[legacy] && legacy !== 'all' ? legacy : 'all');
     const target = h && document.getElementById(h);
     if (target && feed.contains(target)) {
-      const d = target.querySelector('details'); if (d) d.open = true;
+      const op = target.querySelector('[data-open]'); if (op) setTimeout(() => openStory(byId[op.dataset.open], op), 350);
       requestAnimationFrame(() => { target.scrollIntoView({ block: 'start' }); target.classList.add('flash'); });
     }
   }
@@ -142,7 +165,10 @@
   const MAP = window.PANTAY_MAP || { volunteers: [], orgs: [] };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const isWeb = u => /^https?:/.test(u || '');
-  const orgLink = o => o.url ? '<a href="' + esc(o.url) + '"' + (isWeb(o.url) ? ' target="_blank" rel="noopener"' : '') + '>' + (o.logo ? '<img src="' + esc(o.logo) + '" alt="">' : '') + '<span>' + esc(o.name) + (isWeb(o.url) ? ' ↗' : '') + '</span></a>' : '<div class="nolink"><span>' + esc(o.name) + '</span></div>';
+  const PALM = ['#F54E96', '#FCA4CC', '#FFE95E', '#19B04B', '#8DD8FB', '#C166A8'];
+  const mono = name => { const w = name.replace(/\(.*?\)/g, '').split(/[\s\-–]+/).filter(x => /^[A-Za-z]/.test(x) && !/^(of|the|and|for|in)$/i.test(x)); const t = (w.length > 1 ? w.map(x => x[0]).join('') : (w[0] || name)).slice(0, 3).toUpperCase(); const h = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 5); return '<span class="omono" style="background:' + PALM[h % 6] + '">' + esc(t) + '</span>'; };
+  const orgInner = o => '<span class="olog">' + (o.logo ? '<img src="' + esc(o.logo) + '" alt="" loading="lazy">' : mono(o.name)) + '</span><span class="oname">' + esc(o.name) + (isWeb(o.url) ? ' ↗' : '') + '</span>';
+  const orgLink = o => o.url ? '<a href="' + esc(o.url) + '"' + (isWeb(o.url) ? ' target="_blank" rel="noopener"' : '') + '>' + orgInner(o) + '</a>' : '<div class="nolink">' + orgInner(o) + '</div>';
   const NS = 'http://www.w3.org/2000/svg';
   const SHORT = { I: 'Ilocos', CAR: 'Cordillera', II: 'Cagayan Valley', III: 'Central Luzon', NCR: 'NCR', 'IV-A': 'CALABARZON', MIMAROPA: 'MIMAROPA', V: 'Bicol', VI: 'Western Visayas', VII: 'Central Visayas', VIII: 'Eastern Visayas', NIR: 'Negros Island', IX: 'Zamboanga', X: 'Northern Mindanao', XI: 'Davao', XII: 'SOCCSKSARGEN', XIII: 'Caraga', BARMM: 'BARMM' };
   const mk = (tag, cls, attrs) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
