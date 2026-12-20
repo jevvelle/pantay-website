@@ -254,3 +254,21 @@ html.dlg-open{overflow:hidden}
 .tpanel .orgs .olog{height:4rem}
 .orgs li{display:flex}
 .orgs li>a,.orgs li>.nolink{flex:1}
+
+/* ===== v7: carousel stays the same size, project details show in full ===== */
+/* Lazy-loaded logos were stretching the grid column when you clicked the arrows. Lock the widths. */
+.pil{grid-template-columns:minmax(0,1fr)!important}
+.pil>div{min-width:0}
+@media (min-width:56rem){.pil>div:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
+.car{min-width:0;max-width:100%}
+.car-track{width:100%;max-width:100%}
+.car-card{position:relative;contain:layout}
+.car-card img{position:absolute;inset:1.25rem;width:calc(100% - 2.5rem);height:calc(100% - 2.5rem)}
+/* Full caption, no "..." cut-off */
+.car-cap{height:auto;min-height:9rem;overflow:visible;max-width:none;margin:0 0 1rem}
+.car-cap b{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+.car-cap p{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+.car-cap .tag{font:italic 700 1rem/1.4 var(--serif);color:var(--magenta);margin:.35rem 0 .6rem}
+.car-cap .ctx{margin:.6rem 0 0;font-size:.95rem;line-height:1.6;color:var(--ink-2)}
+.car-cap .fact{margin:.75rem 0 0;font-size:.88rem;line-height:1.5;color:var(--ink-2)}
+.car-cap .fact b{display:inline;font:800 .68rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:.4rem}

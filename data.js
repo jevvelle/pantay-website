@@ -34,6 +34,32 @@ window.PANTAY_MAP = {
     {name:"Swayam - Philippines", region:"III"}
   ]
 };
+
+/* Project details shown under the logo carousel on what-we-do.html.
+   Key = the data-slug of the card. Fields: about (list of paragraphs), period, partners, url, cta.
+   Replace the shorter ones with the real write-ups when you have them. */
+window.PANTAY_PROJECTS = {
+ "equality4all": {about:["Builds alliances and supports local lobbying so equality and anti-discrimination measures move forward in communities.","Part of PANTAY's work to push for gender-transformative, youth-responsive laws, nationally and locally."]},
+ "equallies": {about:["Develops intersectional equality allyship across diverse sectors.","Builds bridges of solidarity so more people and groups stand with LGBTIQ+ Filipinos in the push for equality."]},
+ "understanding-young-filipinos-perception": {about:["A research project that combined a media scan with focus group discussions.","It looks at how young Filipinos see the LGBTQIA+ community and the SOGIE Equality Bill, and gives the campaign evidence to work with."]},
+ "engage": {about:["Reaches people who do not yet support gender equality and turns them into allies.","Uses social media visual identifiers to start conversations beyond traditional LGBTIQ+ spaces."]},
+ "lgus-for-equality": {about:["Develops monitoring toolkits for local anti-discrimination ordinances in 6 local government units.","The work also feeds into the national SOGIE Equality Bill campaign."]},
+ "project-clash": {about:["Trains youth leaders to advance sexual health through digital interventions.","Implemented in selected areas in the Philippines."]},
+ "icare": {about:["Brings together rights-based education and services on sexual, reproductive, and mental health and rights.","Implemented in selected schools in Metro Manila."],url:"programs.html#icare",cta:"Read the highlight"},
+ "project-access": {about:["Supports student champions to lead campaigns on sexual and reproductive health and rights in schools.","At Universidad de Manila Bahaghari, students strengthened their knowledge on SOGIESC, SRHR, advocacy, and community engagement, and turned it into youth-led campaigns. Their participation has since reached local youth governance spaces, including the Manila Youth Development Council."],period:"2025 to 2026",partners:"Universidad de Manila, Bahaghari, DKT Philippines Foundation",url:"programs.html#udm",cta:"Read the full story"},
+ "project-geis": {about:["Developed the Rainbow Report Card and the Rainbow School Kit to assess and strengthen SOGIESC diversity and inclusion in Philippine schools.","More than 50 schools and universities have been engaged. At Sucat Senior High School, it led to changes in the student handbook, learning resources, reporting and referral systems, gender-responsive facilities, and student participation."],partners:"Pride PH, Commission on Human Rights, Embassy of the Netherlands in the Philippines, National Anti-Poverty Commission Youth and Students Sector",url:"geis.html",cta:"Learn about GEIS"},
+ "project-geis-year-2": {about:["Expands the use of the Rainbow Report Card to more schools.","Also develops the Rainbow Handbook, a guide for schools that want to become more inclusive."],url:"geis.html",cta:"Learn about GEIS"},
+ "beks-to-basics": {about:["A community organizing project under PANTAY's education, economic, and health work.","It builds the knowledge and skills of advocates so they can lead with confidence and care."],url:"programs.html#beks",cta:"Read the highlight"},
+ "students-for-equality": {about:["A student-focused community organizing project.","It equips student advocates with the tools to lead equality work in their schools and communities."]},
+ "rise-for-equality": {about:["A community organizing project that builds capacity and communities of care.","It supports advocates in dismantling homophobia, transphobia, misogyny, ageism, and ableism."]},
+ "student-and-community-based": {about:["Strengthens student and community-based organizations through organizational development.","It builds on PANTAY's roots as a network of diverse formations."]},
+ "forging-intersectional-feminist-futures": {about:["A community of care grounded in intersectional feminism.","It nurtures spaces where everyone can belong, grow, and lead, inside movements as well as in society."]},
+ "werq": {about:["Works with national government agencies and private institutions toward greater economic inclusion.","It promotes SOGIESC-sensitive workplace policies that uplift LGBTQIA+ persons."],url:"resources.html",cta:"See WERQ research"},
+ "free-to-be-me": {about:["A community organizing project under PANTAY's education, economic, and health work.","It builds spaces where young LGBTQIA+ Filipinos can be themselves and take part in their communities."]},
+ "pinoy-lgbtiq-power": {about:["PANTAY's flagship leadership fellowship and the Philippines' first, and Asia's only, national network of local LGBTIQ+ elected officials.","40 officials have been trained on inclusive governance, and more than 20 local governments have been directly supported."],partners:"Outright International, National Democratic Institute (EQUIP)",url:"power.html",cta:"Learn about POWER!"},
+ "the-rainbow-agenda": {about:["Worked with communities to document concerns, develop LGBTIQ+ rights agendas, and engage candidates for the 2025 midterm elections.","Brought these priorities into dialogue with COMELEC, contributing to the Anti-Discrimination and Fair Campaigning Guidelines for the 12 May 2025 elections, which included protections for people of diverse SOGIESC."],period:"2024 to 2025",partners:"COMELEC, Embassy of Canada in the Philippines",url:"programs.html#comelec",cta:"Read the full story"}
+};
+
 window.PANTAY_ARTICLES = [
  {
   "id": "sucat",

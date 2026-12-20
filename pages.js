@@ -37,8 +37,9 @@ const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3
     }
   }
 
-  /* Project logo carousel: logo-only cards that move, short description below.
-     Logos: assets/projects/<slug>.png (real) then <slug>.svg (placeholder). */
+  /* Project logo carousel: logo-only cards that move, full details below.
+     Logos: assets/projects/<slug>.png (real) then <slug>.svg (placeholder).
+     Details come from window.PANTAY_PROJECTS in data.js. */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('ul.pcards').forEach(ul => {
     const cards = $$('.pcard', ul).map(li => ({
@@ -63,9 +64,17 @@ const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3
     const pages = () => Math.ceil(cards.length / per());
     const left = p => btns[Math.min(p * per(), cards.length - 1)].offsetLeft - btns[0].offsetLeft;
     const page = () => { let best = 0, d = 1e9; for (let p = 0; p < pages(); p++) { const x = Math.abs(track.scrollLeft - left(p)); if (x < d) { d = x; best = p; } } return best; };
+    const D = window.PANTAY_PROJECTS || {};
     const pick = i => {
       btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-      cap.innerHTML = '<b>' + cards[i].name + '</b>' + (cards[i].desc ? '<p>' + cards[i].desc + '</p>' : '');
+      const c = cards[i], x = D[c.slug] || {};
+      let h = '<b>' + c.name + '</b>';
+      if (c.desc) h += '<p class="tag">' + c.desc + '</p>';
+      (x.about || []).forEach(t => h += '<p class="ctx">' + t + '</p>');
+      if (x.period) h += '<p class="fact"><b>Period</b>' + x.period + '</p>';
+      if (x.partners) h += '<p class="fact"><b>Partners</b>' + x.partners + '</p>';
+      if (x.url) h += '<p class="fact"><a class="more-link" href="' + x.url + '">' + (x.cta || 'Learn more') + '</a></p>';
+      cap.innerHTML = h;
     };
     const goPage = p => { const n = pages(); p = (p + n) % n; track.scrollTo({ left: left(p), behavior: reduce ? 'auto' : 'smooth' }); };
     const mark = () => { const p = page(); [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === p)); };
@@ -84,8 +93,9 @@ const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3
   if (feed && window.PANTAY_ARTICLES) {
     const KIND = { projects: 'Project', highlights: 'Highlight', insights: 'Insight', news: 'News' };
     const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
+    const key = a => a.date || a.sort || '';
     const items = [...window.PANTAY_ARTICLES].sort((a, b) =>
-      (b.pin || 0) - (a.pin || 0) || (!a.sort - !b.sort) || (b.sort || '').localeCompare(a.sort || ''));
+      (b.pin || 0) - (a.pin || 0) || (!key(a) - !key(b)) || key(b).localeCompare(key(a)));
     /* Every card always has a picture: 1) assets/articles/<id>.jpg  2) the article's own preview image (Microlink)  3) a branded cover */
     const PAL = ['#F54E96', '#FCA4CC', '#FFE95E', '#19B04B', '#8DD8FB', '#C166A8'];
     const hash = str => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
