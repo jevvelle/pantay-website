@@ -1,3 +1,6 @@
+/* Newsletter destination: Apps Script Web App (Newsletter Subscribers sheet) */
+const NEWSLETTER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwYaUyYpqOoIYZ_ejNJu1fUda9UBbJU7EM1yDcI0yecR2PoqX5f5DCrhWhV7hSZw7zYZg/exec';
+
 /* ===== SPRING ENGINE (damping + response, interruptible, velocity-aware) ===== */
 const SPRING = {
   default: { damping: 1, response: .4 },    // no overshoot
@@ -132,7 +135,7 @@ document.querySelectorAll('.lift').forEach(el => {
   el.addEventListener('pointercancel', () => { down = false; s.to(1, SPRING.default); });
 });
 
-/* ===== NEWSLETTER VALIDATION: on blur, specific messages, ARIA live result, honeypot ===== */
+/* ===== NEWSLETTER: validation on blur, ARIA live result, honeypot, posts to the Google Sheet ===== */
 const f = $('news'), em = $('em'), cons = $('cons');
 const vEmail = () => {
   const v = em.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -142,12 +145,26 @@ const vEmail = () => {
 };
 em.addEventListener('blur', vEmail);
 em.addEventListener('input', () => em.getAttribute('aria-invalid') === 'true' && vEmail());
-f.addEventListener('submit', e => {
+f.addEventListener('submit', async e => {
   e.preventDefault(); const a = vEmail(), b = cons.checked;
   $('conserr').textContent = b ? '' : 'Please confirm your consent to subscribe.';
   if (f.website.value) return;                                         // bot trap
   if (!a) { em.focus(); return; } if (!b) { cons.focus(); return; }
-  $('newsmsg').textContent = 'Thank you for subscribing. (Prototype: not yet connected to a mailing list.)'; f.reset();
+  const btn = f.querySelector('[type="submit"]'), msg = $('newsmsg');
+  if (btn.disabled) return;
+  const fd = new FormData();
+  fd.append('email', em.value.trim());
+  fd.append('consent', 'Yes');
+  fd.append('website', '');
+  btn.disabled = true; msg.textContent = 'Subscribing...';
+  try {
+    /* no-cors hides the reply, so a request that goes through counts as sent */
+    await fetch(NEWSLETTER_SHEET_URL, { method: 'POST', mode: 'no-cors', body: fd });
+    f.reset();
+    msg.textContent = 'Thank you for subscribing.';
+  } catch (err) {
+    msg.textContent = 'Could not subscribe right now. Please try again in a moment.';
+  } finally { btn.disabled = false; }
 });
 
 /* ===== HERO PHOTO CAROUSEL: crossfade, arrows, dots, swipe. Autoplay runs one loop, then stops; any click stops it ===== */

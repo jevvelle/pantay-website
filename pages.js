@@ -1,3 +1,6 @@
+/* Partner form destination: Apps Script Web App (Partner Inquiries sheet) */
+const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3DYMCAmXXqk92gzAqhWPcxo5FyfCVAEm4H32_Fnj_x0PC9uHYoJMElO/exec';
+
 /* ===== INNER PAGES: logo fallback, feed, map, video, partner form. Loads after data.js ===== */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -313,7 +316,7 @@
     if (!MAP.orgs.length) ol.remove();
   }
 
-  /* Partner form */
+  /* Partner form: validates on blur, then posts straight to the Google Sheet */
   const pf = document.getElementById('pf');
   if (pf) {
     const g = id => document.getElementById(id);
@@ -328,13 +331,25 @@
       el.setAttribute('aria-invalid', !good); g(id + 'e').textContent = good ? '' : msg; return good;
     };
     rules.forEach(r => { g(r[0]).addEventListener('blur', () => check(r)); g(r[0]).addEventListener('input', () => g(r[0]).getAttribute('aria-invalid') === 'true' && check(r)); });
-    pf.addEventListener('submit', e => {
+    pf.addEventListener('submit', async e => {
       e.preventDefault();
       const bad = rules.filter(r => !check(r)); if (bad.length) { g(bad[0][0]).focus(); return; }
-      const name = g('pf-first').value.trim() + ' ' + g('pf-last').value.trim();
-      const body = g('pf-msg').value.trim() + '\n\n' + name + '\n' + g('pf-email').value.trim();
-      location.href = 'mailto:chika@pantay.org?subject=' + encodeURIComponent('Partnership inquiry from ' + name) + '&body=' + encodeURIComponent(body);
-      g('pf-msgout').textContent = 'Your email app should open with the message ready to send to chika@pantay.org.';
+      const btn = pf.querySelector('[type="submit"]'), out = g('pf-msgout');
+      if (btn.disabled) return;
+      const fd = new FormData();
+      fd.append('firstName', g('pf-first').value.trim());
+      fd.append('lastName', g('pf-last').value.trim());
+      fd.append('email', g('pf-email').value.trim());
+      fd.append('message', g('pf-msg').value.trim());
+      btn.disabled = true; out.textContent = 'Sending...';
+      try {
+        /* no-cors hides the reply, so a request that goes through counts as sent */
+        await fetch(PARTNER_SHEET_URL, { method: 'POST', mode: 'no-cors', body: fd });
+        pf.reset();
+        out.textContent = 'Thank you. We received your message and will reply soon.';
+      } catch (err) {
+        out.textContent = 'Your message did not send. Please check your connection and try again, or email chika@pantay.org.';
+      } finally { btn.disabled = false; }
     });
   }
 })();
