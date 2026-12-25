@@ -1,0 +1,120 @@
+{
+  "youtubeChannel": "https://www.youtube.com/@pantaytayo",
+  "homeVideoId": "",
+  "volunteers": [
+    "I",
+    "III",
+    "NCR",
+    "IV-A",
+    "V",
+    "VI",
+    "VII",
+    "X",
+    "XI"
+  ],
+  "orgs": [
+    {
+      "name": "CvSU Pride",
+      "region": "IV-A",
+      "logo": "assets/orgs/cvsu-pride.png"
+    },
+    {
+      "name": "Family Planning Organization of the Philippines (FPOP)-Cavite Chapter",
+      "region": "IV-A"
+    },
+    {
+      "name": "Kabataan sa Kartilya ng Katipunan",
+      "region": "IV-A"
+    },
+    {
+      "name": "UPLB Babaylan",
+      "region": "IV-A",
+      "logo": "assets/orgs/uplb-babaylan.png"
+    },
+    {
+      "name": "Volunteer Educator Organization (VEO)",
+      "region": "IV-A",
+      "logo": "assets/orgs/veo.png"
+    },
+    {
+      "name": "Angat Kabataan Valenzuela",
+      "region": "NCR"
+    },
+    {
+      "name": "ANGAT Lahat - Malabon",
+      "region": "NCR"
+    },
+    {
+      "name": "Kaya Natin Youth - Manila",
+      "region": "NCR"
+    },
+    {
+      "name": "KNY Manila",
+      "region": "NCR"
+    },
+    {
+      "name": "MALAYA Pride",
+      "region": "NCR"
+    },
+    {
+      "name": "Pasiglaban Kabataan, Inc.",
+      "region": "NCR",
+      "logo": "assets/orgs/pasiglaban-kabataan.png"
+    },
+    {
+      "name": "Potrero United Youth Organization",
+      "region": "NCR"
+    },
+    {
+      "name": "PUP KASARIANLAN",
+      "region": "NCR"
+    },
+    {
+      "name": "Saliwindakan",
+      "region": "NCR"
+    },
+    {
+      "name": "Society Education, Culture, and Arts Organization (SECA)",
+      "region": "NCR"
+    },
+    {
+      "name": "Spaces for Women’s Art and Narratives (SWAN)",
+      "region": "NCR",
+      "logo": "assets/orgs/swan.png"
+    },
+    {
+      "name": "Tara Kabataan",
+      "region": "NCR"
+    },
+    {
+      "name": "UDM-Bahaghari Organization",
+      "region": "NCR"
+    },
+    {
+      "name": "UP Babaylan",
+      "region": "NCR",
+      "logo": "assets/orgs/up-babaylan.png"
+    },
+    {
+      "name": "UP CMC Graduate Students' Association",
+      "region": "NCR"
+    },
+    {
+      "name": "YACAL Pilipinas",
+      "region": "NCR",
+      "logo": "assets/orgs/yacal-pilipinas.png"
+    },
+    {
+      "name": "BulSU Bahaghari",
+      "region": "III"
+    },
+    {
+      "name": "BulSU Maharlika",
+      "region": "III"
+    },
+    {
+      "name": "Swayam - Philippines",
+      "region": "III"
+    }
+  ]
+}

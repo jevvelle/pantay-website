@@ -2,7 +2,8 @@
 const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3DYMCAmXXqk92gzAqhWPcxo5FyfCVAEm4H32_Fnj_x0PC9uHYoJMElO/exec';
 
 /* ===== INNER PAGES: logo fallback, feed, map, video, partner form. Loads after data.js ===== */
-(() => {
+(async () => {
+  await window.PANTAY_READY; /* content/*.json, loaded by data.js */
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* Logo: try other likely file names, then fall back to a text wordmark */
@@ -17,7 +18,7 @@ const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3
     if (img.complete && img.naturalWidth === 0) fail();
   });
 
-  /* Footer YouTube link follows the channel set in data.js */
+  /* Footer YouTube link follows the channel set in content/site.json */
   const ch = window.PANTAY_YOUTUBE_CHANNEL;
   if (ch) $$('a[href="https://www.youtube.com/"]').forEach(a => a.href = ch);
 
@@ -39,11 +40,25 @@ const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3
 
   /* Project logo carousel: logo-only cards that move, full details below.
      Logos: assets/projects/<slug>.png (real) then <slug>.svg (placeholder).
-     Details come from window.PANTAY_PROJECTS in data.js. */
+     Details come from content/projects.json. */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rebuild each pillar's project list from content/projects.json. The HTML list stays as a fallback. */
+  const list = window.PANTAY_PROJECT_LIST || [];
+  if (list.length) $$('ul.pcards').forEach(ul => {
+    const pillar = ul.closest('section').id;
+    ul.replaceChildren(...list.filter(x => x.pillar === pillar).map(x => {
+      const li = document.createElement('li'); li.className = 'pcard'; li.dataset.slug = x.slug; li.dataset.logo = x.logo || '';
+      li.innerHTML = '<div class="plogo"><span class="pname"></span></div><h4></h4><p></p>';
+      li.querySelector('.pname').textContent = x.label || x.name;
+      li.querySelector('h4').textContent = x.name;
+      li.querySelector('p').textContent = x.tagline || '';
+      return li;
+    }));
+  });
+
   $$('ul.pcards').forEach(ul => {
     const cards = $$('.pcard', ul).map(li => ({
-      slug: li.dataset.slug, name: $('h4', li).innerHTML, plain: $('h4', li).textContent,
+      slug: li.dataset.slug, logo: li.dataset.logo, name: $('h4', li).innerHTML, plain: $('h4', li).textContent,
       desc: ($('p', li) || {}).textContent || '', ini: ($('.pname', li).textContent.match(/[A-Za-z0-9]/g) || ['P']).slice(0, 2).join('').toUpperCase()
     }));
     if (!cards.length) return;
@@ -53,7 +68,7 @@ const PARTNER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzTOF0a_P6Sw3
     const btns = cards.map((c, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'car-card'; b.setAttribute('aria-pressed', 'false');
       const img = new Image(); img.alt = c.plain; img.loading = 'lazy'; let tried = 0;
-      const srcs = ['assets/projects/' + c.slug + '.png', 'assets/projects/' + c.slug + '.svg'];
+      const srcs = [c.logo, 'assets/projects/' + c.slug + '.png', 'assets/projects/' + c.slug + '.svg'].filter(Boolean);
       img.onerror = () => { if (++tried < srcs.length) img.src = srcs[tried]; else { const m = document.createElement('span'); m.className = 'car-mono'; m.textContent = c.ini; img.replaceWith(m); } };
       img.src = srcs[0]; b.appendChild(img); track.appendChild(b);
       b.addEventListener('click', () => pick(i));

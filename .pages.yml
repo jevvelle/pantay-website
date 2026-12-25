@@ -1,0 +1,141 @@
+# Pages CMS config. Only what is listed here shows up in the editor.
+media:
+  - name: uploads
+    label: Uploads
+    input: assets/uploads
+    output: assets/uploads
+  - name: orgs
+    label: Partner logos
+    input: assets/orgs
+    output: assets/orgs
+
+components:
+  id:
+    type: string
+    label: ID
+    description: Leave blank for new items. Changing an old one breaks links to it.
+  title: { type: string, label: Title, required: true }
+  image:
+    type: image
+    label: Image
+    description: Wider than 200px.
+    options: { media: uploads }
+  region:
+    type: select
+    label: Region
+    options:
+      values: [I, CAR, II, III, NCR, IV-A, MIMAROPA, V, VI, VII, VIII, IX, X, XI, XII, XIII, BARMM]
+
+content:
+  - name: stories
+    label: Stories
+    type: file
+    path: content/stories.json
+    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+    fields:
+      - { name: title, component: title }
+      - { name: id, component: id }
+      - { name: kicker, type: string, label: Label above title, required: true }
+      - { name: sub, type: text, label: Short summary }
+      - { name: meta, type: string, label: Project name lines, list: true }
+      - { name: period, type: string, label: Period shown on the card }
+      - { name: body, type: text, label: Full story (one box per paragraph), list: true }
+      - { name: sort, type: date, label: Order date, description: Not shown. Newer goes first. }
+      - { name: photo, component: image }
+      - { name: url, type: string, label: Link (only if there is no full story) }
+      - { name: ctaLabel, type: string, label: Link text }
+      - { name: pin, type: boolean, label: Pin to top }
+
+  - name: insights
+    label: Insights
+    type: file
+    path: content/insights.json
+    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+    fields:
+      - { name: title, component: title }
+      - { name: id, component: id }
+      - { name: kicker, type: string, label: Publisher, required: true }
+      - { name: date, type: date, label: Date, required: true }
+      - { name: meta, type: string, label: Author lines, list: true }
+      - { name: sub, type: text, label: Short summary }
+      - { name: url, type: string, label: Article link }
+      - { name: ctaLabel, type: string, label: Link text, default: Read the full article }
+      - { name: photo, component: image }
+      - { name: period, type: string, label: Period, hidden: true }
+      - { name: body, type: text, label: Full text on this site (one box per paragraph), list: true }
+      - { name: pin, type: boolean, label: Pin to top }
+
+  - name: news
+    label: News
+    type: file
+    path: content/news.json
+    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+    fields:
+      - { name: title, component: title }
+      - { name: id, component: id }
+      - { name: kicker, type: string, label: News outlet, required: true }
+      - { name: date, type: date, label: Date, required: true }
+      - { name: url, type: string, label: Article link, required: true }
+      - { name: ctaLabel, type: string, label: Link text, default: Read the article }
+      - { name: sub, type: text, label: Short summary }
+      - { name: photo, component: image }
+      - { name: pin, type: boolean, label: Pin to top }
+
+  - name: projects
+    label: Projects (What We Do)
+    type: file
+    path: content/projects.json
+    list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
+    fields:
+      - { name: name, type: string, label: Full name, required: true }
+      - { name: label, type: string, label: Short name, required: true }
+      - { name: slug, component: id }
+      - name: pillar
+        type: select
+        label: Pillar
+        required: true
+        options:
+          values:
+            - { value: policy, label: Policy advocacy }
+            - { value: community, label: Community organizing }
+            - { value: democracy, label: Inclusive democracy }
+      - { name: tagline, type: text, label: Tagline }
+      - { name: about, type: text, label: About (one box per paragraph), list: true }
+      - { name: period, type: string, label: Period }
+      - { name: partners, type: string, label: Partners }
+      - { name: url, type: string, label: Link }
+      - { name: cta, type: string, label: Link text }
+      - { name: logo, component: image, label: Logo, description: Square PNG works best. }
+
+  - name: project-pages
+    label: Project pages (Impact feed)
+    type: file
+    path: content/project-pages.json
+    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+    fields:
+      - { name: title, component: title }
+      - { name: id, component: id }
+      - { name: kicker, type: string, label: Label, required: true }
+      - { name: sub, type: text, label: Short summary }
+      - { name: url, type: string, label: Page link }
+      - { name: ctaLabel, type: string, label: Link text }
+      - { name: sort, type: date, label: Order date }
+      - { name: pin, type: boolean, label: Pin to top }
+
+  - name: site
+    label: Video and partner map
+    type: file
+    path: content/site.json
+    fields:
+      - { name: youtubeChannel, type: string, label: YouTube channel link }
+      - { name: homeVideoId, type: string, label: Homepage video ID }
+      - { name: volunteers, component: region, label: Volunteer regions, options: { multiple: true, values: [I, CAR, II, III, NCR, IV-A, MIMAROPA, V, VI, VII, VIII, IX, X, XI, XII, XIII, BARMM] } }
+      - name: orgs
+        type: object
+        label: Partner organizations
+        list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
+        fields:
+          - { name: name, type: string, label: Name, required: true }
+          - { name: region, component: region, required: true }
+          - { name: logo, type: image, label: Logo, options: { media: orgs } }
+          - { name: url, type: string, label: Website }

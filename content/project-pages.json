@@ -1,0 +1,29 @@
+[
+  {
+    "id": "project-geis",
+    "kicker": "GEIS",
+    "title": "Gender Equality Index in Schools",
+    "sub": "An initiative by PANTAY, Pride PH, and CHR that developed the Rainbow Report Card and Rainbow School Kit to assess and strengthen SOGIESC diversity and inclusion in Philippine academic institutions.",
+    "url": "geis.html",
+    "ctaLabel": "Learn about GEIS",
+    "pin": true
+  },
+  {
+    "id": "project-power",
+    "kicker": "POWER!",
+    "title": "Progressive Officials Working for Equality and Rights",
+    "sub": "PINOY LGBTIQ+ POWER! is PANTAY’s flagship leadership fellowship and the Philippines’ first, and Asia’s only, national network of local LGBTIQ+ elected officials.",
+    "url": "power.html",
+    "ctaLabel": "Learn about POWER!",
+    "pin": true
+  },
+  {
+    "id": "project-10-years",
+    "kicker": "10 Years",
+    "title": "10 Years of PANTAY",
+    "sub": "For 10 years, PANTAY has built the people, organizations, evidence, and political leadership needed to turn equality from an advocacy demand into action in schools, communities, local governments, and national policy spaces.",
+    "url": "impact.html",
+    "ctaLabel": "See PANTAY’s 10 years",
+    "pin": true
+  }
+]
