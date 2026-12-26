@@ -1,58 +1,75 @@
 [
   {
+    "title": "CHR, PANTAY ink partnership to advance gender equality in schools",
     "id": "news-chr-pantay-ink-partnership-to-advance-ge",
     "kicker": "GMA News",
-    "title": "CHR, PANTAY ink partnership to advance gender equality in schools",
     "date": "2025-06-11",
     "url": "https://www.gmanetwork.com/news/topstories/nation/949041/pantay-ink-partnership-to-advance-gender-equality-in-schools/story/",
-    "ctaLabel": "Read the article"
+    "ctaLabel": "Read the article",
+    "pin": false
   },
   {
+    "title": "Comelec, PANTAY to raise queer awareness for 2025 polls",
     "id": "news-comelec-pantay-to-raise-queer-awareness-",
     "kicker": "Inquirer.net",
-    "title": "Comelec, PANTAY to raise queer awareness for 2025 polls",
     "date": "2024-11-26",
     "url": "https://www.inquirer.net/422012/comelec-pantay-to-raise-queer-awareness-for-2025-polls/",
-    "ctaLabel": "Read the article"
+    "ctaLabel": "Read the article",
+    "pin": false
   },
   {
+    "title": "LIST: Winners of the 21st TAYO Awards",
     "id": "news-list-winners-of-the-21st-tayo-awards",
     "kicker": "Rappler",
-    "title": "LIST: Winners of the 21st TAYO Awards",
     "date": "2024-08-21",
     "url": "https://www.rappler.com/moveph/list-winners-ten-accomplished-youth-organizations-awards-2024/",
-    "ctaLabel": "Read the article"
+    "ctaLabel": "Read the article",
+    "pin": false
   },
   {
+    "title": "SCALE Initiative Gains Momentum: Empowering Key Population-led Organization to Drive Progress in the Fight Against HIV/AIDS",
     "id": "news-scale-initiative-gains-momentum-empoweri",
     "kicker": "UNDP Philippines",
-    "title": "SCALE Initiative Gains Momentum: Empowering Key Population-led Organization to Drive Progress in the Fight Against HIV/AIDS",
     "date": "2023-11-30",
     "url": "https://www.undp.org/philippines/blog/scale-initiative-gains-momentum-empowering-key-population-led-organization-drive-progress-fight-against-hiv/aids",
-    "ctaLabel": "Read the article"
+    "ctaLabel": "Read the article",
+    "pin": false
   },
   {
+    "title": "Free Condoms",
     "id": "news-free-condoms",
     "kicker": "Daily Tribune",
-    "title": "Free Condoms",
     "date": "2026-02-14",
     "url": "https://tribune.net.ph/2026/02/14/free-condoms",
-    "ctaLabel": "Read the article"
+    "ctaLabel": "Read the article",
+    "pin": false
   },
   {
+    "title": "Youth orgs welcome MRT-3 free ride for LGBTQIA+ passengers on Dec. 22",
     "id": "news-youth-orgs-welcome-mrt-3-free-ride-for-l",
     "kicker": "ABS-CBN News",
-    "title": "Youth orgs welcome MRT-3 free ride for LGBTQIA+ passengers on Dec. 22",
     "date": "2025-12-22",
     "url": "https://www.abs-cbn.com/news/nation/2025/12/22/youth-orgs-welcome-mrt-3-free-ride-for-lgbtqia-members-on-dec-22-1402",
-    "ctaLabel": "Read the article"
+    "ctaLabel": "Read the article",
+    "pin": false
   },
   {
+    "title": "‘ZERO STIGMA, NOT ZERO BUDGET’",
     "id": "news-zero-stigma-not-zero-budget",
     "kicker": "Facebook",
-    "title": "‘ZERO STIGMA, NOT ZERO BUDGET’",
     "date": "2026-07-21",
     "url": "https://www.facebook.com/bncphl/posts/zero-stigma-not-zero-budgetlgbtq-advocacy-group-mobilized-an-information-drive-i/122326558358354398/",
-    "ctaLabel": "Read the article"
+    "ctaLabel": "Read the article",
+    "pin": false
+  },
+  {
+    "title": "TEST",
+    "kicker": "abscbn",
+    "date": "2026-12-26",
+    "url": "https://www.loopycases.com/",
+    "ctaLabel": "Read the article",
+    "sub": "this is loopy rn",
+    "photo": "assets/uploads/download (32).jpg",
+    "pin": true
   }
 ]
