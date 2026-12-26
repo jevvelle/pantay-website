@@ -1,141 +1,1107 @@
-# Pages CMS config. Only what is listed here shows up in the editor.
 media:
-  - name: uploads
-    label: Uploads
-    input: assets/uploads
-    output: assets/uploads
-  - name: orgs
-    label: Partner logos
-    input: assets/orgs
-    output: assets/orgs
-
+- name: uploads
+  label: Uploads
+  input: assets/uploads
+  output: assets/uploads
+- name: orgs
+  label: Partner logos
+  input: assets/orgs
+  output: assets/orgs
 components:
   id:
     type: string
     label: ID
     description: Leave blank for new items. Changing an old one breaks links to it.
-  title: { type: string, label: Title, required: true }
+  title:
+    type: string
+    label: Title
+    required: true
   image:
     type: image
     label: Image
     description: Wider than 200px.
-    options: { media: uploads }
+    options:
+      media: uploads
   region:
     type: select
     label: Region
     options:
-      values: [I, CAR, II, III, NCR, IV-A, MIMAROPA, V, VI, VII, VIII, IX, X, XI, XII, XIII, BARMM]
-
+      values:
+      - I
+      - CAR
+      - II
+      - III
+      - NCR
+      - IV-A
+      - MIMAROPA
+      - V
+      - VI
+      - VII
+      - VIII
+      - IX
+      - X
+      - XI
+      - XII
+      - XIII
+      - BARMM
 content:
-  - name: stories
-    label: Stories
-    type: file
-    path: content/stories.json
-    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+- name: page-home
+  label: Home page
+  type: file
+  path: content/pages/home.json
+  fields:
+  - name: hero1
+    label: Hero background photo 1
+    type: image
+    options:
+      media: uploads
+  - name: hero2
+    label: Hero background photo 2
+    type: image
+    options:
+      media: uploads
+  - name: hero3
+    label: Hero background photo 3
+    type: image
+    options:
+      media: uploads
+  - name: videoUrl
+    label: 'Video: YouTube link (blank shows "coming soon")'
+    type: string
+  - name: videoThumb
+    label: 'Video: thumbnail photo (optional)'
+    type: image
+    options:
+      media: uploads
+  - name: 10_years_of_empowering_young_p_text_1
+    label: '10 years of Empowering Young P: text 1'
+    type: string
+  - name: headline1
+    label: Hero headline, line 1
+    type: string
+  - name: headline2
+    label: Hero headline, line 2
+    type: string
+  - name: 10_years_of_empowering_young_p_text_2
+    label: '10 years of Empowering Young P: text 2'
+    type: text
+  - name: 10_years_of_empowering_young_p_button_label_1
+    label: '10 years of Empowering Young P: button label 1'
+    type: string
+  - name: 10_years_of_empowering_young_p_button_label_2
+    label: '10 years of Empowering Young P: button label 2'
+    type: string
+  - name: what_we_do_text_1
+    label: 'What We Do: text 1'
+    type: string
+  - name: what_we_do_heading_1
+    label: 'What We Do: heading 1'
+    type: string
+  - name: what_we_do_caption_1
+    label: 'What We Do: caption 1'
+    type: string
+  - name: what_we_do_subheading_1
+    label: 'What We Do: subheading 1'
+    type: string
+  - name: what_we_do_text_2
+    label: 'What We Do: text 2'
+    type: text
+  - name: what_we_do_caption_2
+    label: 'What We Do: caption 2'
+    type: string
+  - name: what_we_do_caption_3
+    label: 'What We Do: caption 3'
+    type: string
+  - name: what_we_do_subheading_2
+    label: 'What We Do: subheading 2'
+    type: string
+  - name: what_we_do_text_3
+    label: 'What We Do: text 3'
+    type: text
+  - name: what_we_do_caption_4
+    label: 'What We Do: caption 4'
+    type: string
+  - name: what_we_do_caption_5
+    label: 'What We Do: caption 5'
+    type: string
+  - name: what_we_do_subheading_3
+    label: 'What We Do: subheading 3'
+    type: string
+  - name: what_we_do_text_4
+    label: 'What We Do: text 4'
+    type: text
+  - name: what_we_do_caption_6
+    label: 'What We Do: caption 6'
+    type: string
+  - name: 10_years_of_pantay_heading_1
+    label: '10 Years of PANTAY: heading 1'
+    type: string
+  - name: watch_text_1
+    label: 'Watch: text 1'
+    type: string
+  - name: watch_heading_1
+    label: 'Watch: heading 1'
+    type: string
+  - name: be_part_of_the_collective_acti_text_1
+    label: 'Be part of the collective acti: text 1'
+    type: string
+  - name: be_part_of_the_collective_acti_heading_1
+    label: 'Be part of the collective acti: heading 1'
+    type: string
+  - name: be_part_of_the_collective_acti_text_2
+    label: 'Be part of the collective acti: text 2'
+    type: string
+  - name: be_part_of_the_collective_acti_button_label_1
+    label: 'Be part of the collective acti: button label 1'
+    type: string
+- name: page-about
+  label: About page
+  type: file
+  path: content/pages/about.json
+  fields:
+  - name: about_pantay_text_1
+    label: 'About PANTAY: text 1'
+    type: string
+  - name: about_pantay_headline_1
+    label: 'About PANTAY: headline 1'
+    type: string
+  - name: about_pantay_text_2
+    label: 'About PANTAY: text 2'
+    type: text
+  - name: organization_text_1
+    label: 'Organization: text 1'
+    type: string
+  - name: organization_heading_1
+    label: 'Organization: heading 1'
+    type: string
+  - name: organization_text_2
+    label: 'Organization: text 2'
+    type: text
+  - name: organization_photo_1
+    label: 'Organization: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: vision_mission_values_text_1
+    label: 'Vision, Mission, Values: text 1'
+    type: string
+  - name: vision_mission_values_heading_1
+    label: 'Vision, Mission, Values: heading 1'
+    type: string
+  - name: vision_mission_values_subheading_1
+    label: 'Vision, Mission, Values: subheading 1'
+    type: string
+  - name: vision_mission_values_text_2
+    label: 'Vision, Mission, Values: text 2'
+    type: string
+  - name: vision_mission_values_list_item_1
+    label: 'Vision, Mission, Values: list item 1'
+    type: string
+  - name: vision_mission_values_list_item_2
+    label: 'Vision, Mission, Values: list item 2'
+    type: text
+  - name: vision_mission_values_list_item_3
+    label: 'Vision, Mission, Values: list item 3'
+    type: text
+  - name: vision_mission_values_list_item_4
+    label: 'Vision, Mission, Values: list item 4'
+    type: string
+  - name: vision_mission_values_subheading_2
+    label: 'Vision, Mission, Values: subheading 2'
+    type: string
+  - name: vision_mission_values_text_3
+    label: 'Vision, Mission, Values: text 3'
+    type: text
+  - name: page_photo_1
+    label: 'Page: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: page_photo_2
+    label: 'Page: photo 2'
+    type: image
+    options:
+      media: uploads
+  - name: page_photo_3
+    label: 'Page: photo 3'
+    type: image
+    options:
+      media: uploads
+  - name: people_of_pantay_text_1
+    label: 'People of PANTAY: text 1'
+    type: string
+  - name: people_of_pantay_heading_1
+    label: 'People of PANTAY: heading 1'
+    type: string
+  - name: people_of_pantay_subheading_1
+    label: 'People of PANTAY: subheading 1'
+    type: string
+  - name: people_of_pantay_photo_1
+    label: 'People of PANTAY: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: people_of_pantay_name_or_number_1
+    label: 'People of PANTAY: name or number 1'
+    type: string
+  - name: people_of_pantay_caption_1
+    label: 'People of PANTAY: caption 1'
+    type: string
+  - name: people_of_pantay_photo_2
+    label: 'People of PANTAY: photo 2'
+    type: image
+    options:
+      media: uploads
+  - name: people_of_pantay_name_or_number_2
+    label: 'People of PANTAY: name or number 2'
+    type: string
+  - name: people_of_pantay_caption_2
+    label: 'People of PANTAY: caption 2'
+    type: string
+  - name: people_of_pantay_photo_3
+    label: 'People of PANTAY: photo 3'
+    type: image
+    options:
+      media: uploads
+  - name: people_of_pantay_name_or_number_3
+    label: 'People of PANTAY: name or number 3'
+    type: string
+  - name: people_of_pantay_caption_3
+    label: 'People of PANTAY: caption 3'
+    type: string
+  - name: people_of_pantay_subheading_2
+    label: 'People of PANTAY: subheading 2'
+    type: string
+  - name: people_of_pantay_subheading_3
+    label: 'People of PANTAY: subheading 3'
+    type: string
+  - name: people_of_pantay_photo_4
+    label: 'People of PANTAY: photo 4'
+    type: image
+    options:
+      media: uploads
+  - name: people_of_pantay_name_or_number_4
+    label: 'People of PANTAY: name or number 4'
+    type: string
+  - name: people_of_pantay_caption_4
+    label: 'People of PANTAY: caption 4'
+    type: string
+  - name: people_of_pantay_subheading_4
+    label: 'People of PANTAY: subheading 4'
+    type: string
+  - name: people_of_pantay_photo_5
+    label: 'People of PANTAY: photo 5'
+    type: image
+    options:
+      media: uploads
+  - name: people_of_pantay_name_or_number_5
+    label: 'People of PANTAY: name or number 5'
+    type: string
+  - name: people_of_pantay_caption_5
+    label: 'People of PANTAY: caption 5'
+    type: string
+  - name: people_of_pantay_subheading_5
+    label: 'People of PANTAY: subheading 5'
+    type: string
+  - name: people_of_pantay_photo_6
+    label: 'People of PANTAY: photo 6'
+    type: image
+    options:
+      media: uploads
+  - name: people_of_pantay_name_or_number_6
+    label: 'People of PANTAY: name or number 6'
+    type: string
+  - name: people_of_pantay_caption_6
+    label: 'People of PANTAY: caption 6'
+    type: string
+  - name: brgy_pantay_text_1
+    label: 'Brgy. PANTAY: text 1'
+    type: string
+  - name: brgy_pantay_heading_1
+    label: 'Brgy. PANTAY: heading 1'
+    type: string
+  - name: pantay_network_text_1
+    label: 'PANTAY Network: text 1'
+    type: string
+  - name: pantay_network_heading_1
+    label: 'PANTAY Network: heading 1'
+    type: string
+  - name: pantay_network_text_2
+    label: 'PANTAY Network: text 2'
+    type: string
+- name: page-what-we-do
+  label: What We Do page
+  type: file
+  path: content/pages/what-we-do.json
+  fields:
+  - name: what_we_do_text_1
+    label: 'What We Do: text 1'
+    type: string
+  - name: what_we_do_headline_1
+    label: 'What We Do: headline 1'
+    type: string
+  - name: what_we_do_text_2
+    label: 'What We Do: text 2'
+    type: text
+  - name: pillar_1_text_1
+    label: 'Pillar 1: text 1'
+    type: string
+  - name: pillar_1_heading_1
+    label: 'Pillar 1: heading 1'
+    type: string
+  - name: pillar_1_photo_1
+    label: 'Pillar 1: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: pillar_1_text_2
+    label: 'Pillar 1: text 2'
+    type: text
+  - name: pillar_1_subheading_1
+    label: 'Pillar 1: subheading 1'
+    type: string
+  - name: pillar_2_text_1
+    label: 'Pillar 2: text 1'
+    type: string
+  - name: pillar_2_heading_1
+    label: 'Pillar 2: heading 1'
+    type: string
+  - name: pillar_2_photo_1
+    label: 'Pillar 2: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: pillar_2_text_2
+    label: 'Pillar 2: text 2'
+    type: text
+  - name: pillar_2_subheading_1
+    label: 'Pillar 2: subheading 1'
+    type: string
+  - name: pillar_3_text_1
+    label: 'Pillar 3: text 1'
+    type: string
+  - name: pillar_3_heading_1
+    label: 'Pillar 3: heading 1'
+    type: string
+  - name: pillar_3_photo_1
+    label: 'Pillar 3: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: pillar_3_text_2
+    label: 'Pillar 3: text 2'
+    type: text
+  - name: pillar_3_text_3
+    label: 'Pillar 3: text 3'
+    type: text
+  - name: pillar_3_subheading_1
+    label: 'Pillar 3: subheading 1'
+    type: string
+  - name: more_from_pantay_heading_1
+    label: 'More from PANTAY: heading 1'
+    type: string
+  - name: more_from_pantay_caption_1
+    label: 'More from PANTAY: caption 1'
+    type: string
+  - name: more_from_pantay_subheading_1
+    label: 'More from PANTAY: subheading 1'
+    type: string
+  - name: more_from_pantay_caption_2
+    label: 'More from PANTAY: caption 2'
+    type: string
+  - name: more_from_pantay_caption_3
+    label: 'More from PANTAY: caption 3'
+    type: string
+  - name: more_from_pantay_subheading_2
+    label: 'More from PANTAY: subheading 2'
+    type: string
+  - name: more_from_pantay_caption_4
+    label: 'More from PANTAY: caption 4'
+    type: string
+- name: page-programs
+  label: Impact page
+  type: file
+  path: content/pages/programs.json
+  fields:
+  - name: impact_text_1
+    label: 'Impact: text 1'
+    type: string
+  - name: impact_headline_1
+    label: 'Impact: headline 1'
+    type: string
+  - name: impact_text_2
+    label: 'Impact: text 2'
+    type: text
+  - name: all_heading_1
+    label: 'All: heading 1'
+    type: string
+  - name: all_text_1
+    label: 'All: text 1'
+    type: text
+- name: page-geis
+  label: GEIS page
+  type: file
+  path: content/pages/geis.json
+  fields:
+  - name: geis_text_1
+    label: 'GEIS: text 1'
+    type: string
+  - name: geis_headline_1
+    label: 'GEIS: headline 1'
+    type: string
+  - name: geis_text_2
+    label: 'GEIS: text 2'
+    type: text
+  - name: geis_photo_1
+    label: 'GEIS: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: geis_heading_1
+    label: 'GEIS: heading 1'
+    type: string
+  - name: geis_text_3
+    label: 'GEIS: text 3'
+    type: text
+  - name: geis_heading_2
+    label: 'GEIS: heading 2'
+    type: string
+  - name: geis_list_item_1
+    label: 'GEIS: list item 1'
+    type: text
+  - name: geis_list_item_2
+    label: 'GEIS: list item 2'
+    type: text
+  - name: geis_list_item_3
+    label: 'GEIS: list item 3'
+    type: text
+  - name: geis_heading_3
+    label: 'GEIS: heading 3'
+    type: string
+  - name: geis_text_4
+    label: 'GEIS: text 4'
+    type: text
+  - name: geis_text_5
+    label: 'GEIS: text 5'
+    type: string
+  - name: geis_subheading_1
+    label: 'GEIS: subheading 1'
+    type: string
+  - name: geis_text_6
+    label: 'GEIS: text 6'
+    type: text
+  - name: geis_button_label_1
+    label: 'GEIS: button label 1'
+    type: string
+  - name: geis_heading_4
+    label: 'GEIS: heading 4'
+    type: string
+  - name: geis_text_7
+    label: 'GEIS: text 7'
+    type: text
+  - name: geis_heading_5
+    label: 'GEIS: heading 5'
+    type: string
+  - name: geis_text_8
+    label: 'GEIS: text 8'
+    type: string
+  - name: side_facts_name_or_number_1
+    label: 'Side facts: name or number 1'
+    type: string
+  - name: side_facts_caption_1
+    label: 'Side facts: caption 1'
+    type: text
+  - name: geis_subheading_2
+    label: 'GEIS: subheading 2'
+    type: string
+  - name: geis_button_label_2
+    label: 'GEIS: button label 2'
+    type: string
+  - name: geis_button_label_3
+    label: 'GEIS: button label 3'
+    type: string
+  - name: more_from_pantay_heading_1
+    label: 'More from PANTAY: heading 1'
+    type: string
+  - name: more_from_pantay_caption_1
+    label: 'More from PANTAY: caption 1'
+    type: string
+  - name: more_from_pantay_subheading_1
+    label: 'More from PANTAY: subheading 1'
+    type: string
+  - name: more_from_pantay_caption_2
+    label: 'More from PANTAY: caption 2'
+    type: string
+  - name: more_from_pantay_caption_3
+    label: 'More from PANTAY: caption 3'
+    type: string
+  - name: more_from_pantay_subheading_2
+    label: 'More from PANTAY: subheading 2'
+    type: string
+  - name: more_from_pantay_caption_4
+    label: 'More from PANTAY: caption 4'
+    type: string
+- name: page-power
+  label: POWER page
+  type: file
+  path: content/pages/power.json
+  fields:
+  - name: power_text_1
+    label: 'POWER!: text 1'
+    type: string
+  - name: power_headline_1
+    label: 'POWER!: headline 1'
+    type: string
+  - name: power_text_2
+    label: 'POWER!: text 2'
+    type: text
+  - name: power_photo_1
+    label: 'POWER!: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: power_heading_1
+    label: 'POWER!: heading 1'
+    type: string
+  - name: power_text_3
+    label: 'POWER!: text 3'
+    type: text
+  - name: power_text_4
+    label: 'POWER!: text 4'
+    type: text
+  - name: power_heading_2
+    label: 'POWER!: heading 2'
+    type: string
+  - name: power_list_item_1
+    label: 'POWER!: list item 1'
+    type: text
+  - name: power_list_item_2
+    label: 'POWER!: list item 2'
+    type: string
+  - name: power_text_5
+    label: 'POWER!: text 5'
+    type: string
+  - name: power_subheading_1
+    label: 'POWER!: subheading 1'
+    type: string
+  - name: power_text_6
+    label: 'POWER!: text 6'
+    type: string
+  - name: power_button_label_1
+    label: 'POWER!: button label 1'
+    type: string
+  - name: power_heading_3
+    label: 'POWER!: heading 3'
+    type: string
+  - name: power_text_7
+    label: 'POWER!: text 7'
+    type: text
+  - name: side_facts_name_or_number_1
+    label: 'Side facts: name or number 1'
+    type: string
+  - name: side_facts_caption_1
+    label: 'Side facts: caption 1'
+    type: text
+  - name: side_facts_name_or_number_2
+    label: 'Side facts: name or number 2'
+    type: string
+  - name: side_facts_caption_2
+    label: 'Side facts: caption 2'
+    type: text
+  - name: power_subheading_2
+    label: 'POWER!: subheading 2'
+    type: string
+  - name: power_button_label_2
+    label: 'POWER!: button label 2'
+    type: string
+  - name: more_from_pantay_heading_1
+    label: 'More from PANTAY: heading 1'
+    type: string
+  - name: more_from_pantay_caption_1
+    label: 'More from PANTAY: caption 1'
+    type: string
+  - name: more_from_pantay_subheading_1
+    label: 'More from PANTAY: subheading 1'
+    type: string
+  - name: more_from_pantay_caption_2
+    label: 'More from PANTAY: caption 2'
+    type: string
+  - name: more_from_pantay_caption_3
+    label: 'More from PANTAY: caption 3'
+    type: string
+  - name: more_from_pantay_subheading_2
+    label: 'More from PANTAY: subheading 2'
+    type: string
+  - name: more_from_pantay_caption_4
+    label: 'More from PANTAY: caption 4'
+    type: string
+- name: page-impact
+  label: 10 Years page
+  type: file
+  path: content/pages/impact.json
+  fields:
+  - name: 10_years_text_1
+    label: '10 Years: text 1'
+    type: string
+  - name: 10_years_headline_1
+    label: '10 Years: headline 1'
+    type: string
+  - name: 10_years_text_2
+    label: '10 Years: text 2'
+    type: text
+  - name: 10_years_photo_1
+    label: '10 Years: photo 1'
+    type: image
+    options:
+      media: uploads
+  - name: 10_years_text_3
+    label: '10 Years: text 3'
+    type: text
+  - name: our_impact_heading_1
+    label: 'Our Impact: heading 1'
+    type: string
+  - name: more_from_pantay_heading_1
+    label: 'More from PANTAY: heading 1'
+    type: string
+  - name: more_from_pantay_caption_1
+    label: 'More from PANTAY: caption 1'
+    type: string
+  - name: more_from_pantay_subheading_1
+    label: 'More from PANTAY: subheading 1'
+    type: string
+  - name: more_from_pantay_caption_2
+    label: 'More from PANTAY: caption 2'
+    type: string
+  - name: more_from_pantay_caption_3
+    label: 'More from PANTAY: caption 3'
+    type: string
+  - name: more_from_pantay_subheading_2
+    label: 'More from PANTAY: subheading 2'
+    type: string
+  - name: more_from_pantay_caption_4
+    label: 'More from PANTAY: caption 4'
+    type: string
+- name: page-get-involved
+  label: Get Involved page
+  type: file
+  path: content/pages/get-involved.json
+  fields:
+  - name: get_involved_text_1
+    label: 'Get Involved: text 1'
+    type: string
+  - name: get_involved_headline_1
+    label: 'Get Involved: headline 1'
+    type: string
+  - name: get_involved_text_2
+    label: 'Get Involved: text 2'
+    type: string
+  - name: donate_text_1
+    label: 'Donate: text 1'
+    type: string
+  - name: donate_heading_1
+    label: 'Donate: heading 1'
+    type: string
+  - name: donate_text_2
+    label: 'Donate: text 2'
+    type: text
+  - name: donate_text_3
+    label: 'Donate: text 3'
+    type: text
+  - name: partner_with_us_text_1
+    label: 'Partner with us: text 1'
+    type: string
+  - name: partner_with_us_heading_1
+    label: 'Partner with us: heading 1'
+    type: string
+  - name: be_a_volunteer_member_text_1
+    label: 'Be a volunteer-member: text 1'
+    type: string
+  - name: be_a_volunteer_member_heading_1
+    label: 'Be a volunteer-member: heading 1'
+    type: string
+  - name: be_a_volunteer_member_text_2
+    label: 'Be a volunteer-member: text 2'
+    type: string
+  - name: be_a_volunteer_member_subheading_1
+    label: 'Be a volunteer-member: subheading 1'
+    type: string
+  - name: be_a_volunteer_member_text_3
+    label: 'Be a volunteer-member: text 3'
+    type: string
+  - name: be_a_volunteer_member_detail_title_1
+    label: 'Be a volunteer-member: detail title 1'
+    type: string
+  - name: be_a_volunteer_member_detail_1
+    label: 'Be a volunteer-member: detail 1'
+    type: string
+  - name: be_a_volunteer_member_text_4
+    label: 'Be a volunteer-member: text 4'
+    type: text
+  - name: be_a_volunteer_member_text_5
+    label: 'Be a volunteer-member: text 5'
+    type: string
+  - name: be_a_volunteer_member_subheading_2
+    label: 'Be a volunteer-member: subheading 2'
+    type: string
+  - name: be_a_volunteer_member_text_6
+    label: 'Be a volunteer-member: text 6'
+    type: string
+  - name: be_a_volunteer_member_detail_title_2
+    label: 'Be a volunteer-member: detail title 2'
+    type: string
+  - name: be_a_volunteer_member_detail_2
+    label: 'Be a volunteer-member: detail 2'
+    type: string
+  - name: be_a_volunteer_member_detail_title_3
+    label: 'Be a volunteer-member: detail title 3'
+    type: string
+  - name: be_a_volunteer_member_detail_3
+    label: 'Be a volunteer-member: detail 3'
+    type: string
+  - name: be_a_volunteer_member_detail_title_4
+    label: 'Be a volunteer-member: detail title 4'
+    type: string
+  - name: be_a_volunteer_member_detail_4
+    label: 'Be a volunteer-member: detail 4'
+    type: text
+- name: page-resources
+  label: Resources page
+  type: file
+  path: content/pages/resources.json
+  fields:
+  - name: resources_text_1
+    label: 'Resources: text 1'
+    type: string
+  - name: resources_headline_1
+    label: 'Resources: headline 1'
+    type: string
+  - name: resources_text_2
+    label: 'Resources: text 2'
+    type: string
+  - name: page_subheading_1
+    label: 'Page: subheading 1'
+    type: string
+  - name: page_text_1
+    label: 'Page: text 1'
+    type: string
+  - name: page_button_label_1
+    label: 'Page: button label 1'
+    type: string
+  - name: page_subheading_2
+    label: 'Page: subheading 2'
+    type: string
+  - name: page_text_2
+    label: 'Page: text 2'
+    type: string
+  - name: page_button_label_2
+    label: 'Page: button label 2'
+    type: string
+  - name: page_button_label_3
+    label: 'Page: button label 3'
+    type: string
+  - name: page_subheading_3
+    label: 'Page: subheading 3'
+    type: string
+  - name: page_text_3
+    label: 'Page: text 3'
+    type: string
+  - name: page_button_label_4
+    label: 'Page: button label 4'
+    type: string
+  - name: page_subheading_4
+    label: 'Page: subheading 4'
+    type: string
+  - name: page_text_4
+    label: 'Page: text 4'
+    type: string
+  - name: page_button_label_5
+    label: 'Page: button label 5'
+    type: string
+  - name: page_text_5
+    label: 'Page: text 5'
+    type: string
+- name: page-common
+  label: Footer (all pages)
+  type: file
+  path: content/pages/common.json
+  fields:
+  - name: tagline
+    label: Footer line
+    type: string
+  - name: email
+    label: Email
+    type: string
+  - name: phone
+    label: Phone
+    type: string
+- name: stories
+  label: Stories
+  type: file
+  path: content/stories.json
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.title}'
+  fields:
+  - name: title
+    component: title
+  - name: id
+    component: id
+  - name: kicker
+    type: string
+    label: Label above title
+    required: true
+  - name: sub
+    type: text
+    label: Short summary
+  - name: meta
+    type: string
+    label: Project name lines
+    list: true
+  - name: period
+    type: string
+    label: Period shown on the card
+  - name: body
+    type: text
+    label: Full story (one box per paragraph)
+    list: true
+  - name: sort
+    type: date
+    label: Order date
+    description: Not shown. Newer goes first.
+  - name: photo
+    component: image
+  - name: url
+    type: string
+    label: Link (only if there is no full story)
+  - name: ctaLabel
+    type: string
+    label: Link text
+  - name: pin
+    type: boolean
+    label: Pin to top
+- name: insights
+  label: Insights
+  type: file
+  path: content/insights.json
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.title}'
+  fields:
+  - name: title
+    component: title
+  - name: id
+    component: id
+  - name: kicker
+    type: string
+    label: Publisher
+    required: true
+  - name: date
+    type: date
+    label: Date
+    required: true
+  - name: meta
+    type: string
+    label: Author lines
+    list: true
+  - name: sub
+    type: text
+    label: Short summary
+  - name: url
+    type: string
+    label: Article link
+  - name: ctaLabel
+    type: string
+    label: Link text
+    default: Read the full article
+  - name: photo
+    component: image
+  - name: period
+    type: string
+    label: Period
+    hidden: true
+  - name: body
+    type: text
+    label: Full text on this site (one box per paragraph)
+    list: true
+  - name: pin
+    type: boolean
+    label: Pin to top
+- name: news
+  label: News
+  type: file
+  path: content/news.json
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.title}'
+  fields:
+  - name: title
+    component: title
+  - name: id
+    component: id
+  - name: kicker
+    type: string
+    label: News outlet
+    required: true
+  - name: date
+    type: date
+    label: Date
+    required: true
+  - name: url
+    type: string
+    label: Article link
+    required: true
+  - name: ctaLabel
+    type: string
+    label: Link text
+    default: Read the article
+  - name: sub
+    type: text
+    label: Short summary
+  - name: photo
+    component: image
+  - name: pin
+    type: boolean
+    label: Pin to top
+- name: projects
+  label: Projects (What We Do)
+  type: file
+  path: content/projects.json
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.name}'
+  fields:
+  - name: name
+    type: string
+    label: Full name
+    required: true
+  - name: label
+    type: string
+    label: Short name
+    required: true
+  - name: slug
+    component: id
+  - name: pillar
+    type: select
+    label: Pillar
+    required: true
+    options:
+      values:
+      - value: policy
+        label: Policy advocacy
+      - value: community
+        label: Community organizing
+      - value: democracy
+        label: Inclusive democracy
+  - name: tagline
+    type: text
+    label: Tagline
+  - name: about
+    type: text
+    label: About (one box per paragraph)
+    list: true
+  - name: period
+    type: string
+    label: Period
+  - name: partners
+    type: string
+    label: Partners
+  - name: url
+    type: string
+    label: Link
+  - name: cta
+    type: string
+    label: Link text
+  - name: logo
+    component: image
+    label: Logo
+    description: Square PNG works best.
+- name: project-pages
+  label: Project pages (Impact feed)
+  type: file
+  path: content/project-pages.json
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.title}'
+  fields:
+  - name: title
+    component: title
+  - name: id
+    component: id
+  - name: kicker
+    type: string
+    label: Label
+    required: true
+  - name: sub
+    type: text
+    label: Short summary
+  - name: url
+    type: string
+    label: Page link
+  - name: ctaLabel
+    type: string
+    label: Link text
+  - name: sort
+    type: date
+    label: Order date
+  - name: pin
+    type: boolean
+    label: Pin to top
+- name: site
+  label: Partner map and YouTube channel
+  type: file
+  path: content/site.json
+  fields:
+  - name: youtubeChannel
+    type: string
+    label: YouTube channel link
+  - name: volunteers
+    component: region
+    label: Volunteer regions
+    options:
+      multiple: true
+      values:
+      - I
+      - CAR
+      - II
+      - III
+      - NCR
+      - IV-A
+      - MIMAROPA
+      - V
+      - VI
+      - VII
+      - VIII
+      - IX
+      - X
+      - XI
+      - XII
+      - XIII
+      - BARMM
+  - name: orgs
+    type: object
+    label: Partner organizations
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.name}'
     fields:
-      - { name: title, component: title }
-      - { name: id, component: id }
-      - { name: kicker, type: string, label: Label above title, required: true }
-      - { name: sub, type: text, label: Short summary }
-      - { name: meta, type: string, label: Project name lines, list: true }
-      - { name: period, type: string, label: Period shown on the card }
-      - { name: body, type: text, label: Full story (one box per paragraph), list: true }
-      - { name: sort, type: date, label: Order date, description: Not shown. Newer goes first. }
-      - { name: photo, component: image }
-      - { name: url, type: string, label: Link (only if there is no full story) }
-      - { name: ctaLabel, type: string, label: Link text }
-      - { name: pin, type: boolean, label: Pin to top }
-
-  - name: insights
-    label: Insights
-    type: file
-    path: content/insights.json
-    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-    fields:
-      - { name: title, component: title }
-      - { name: id, component: id }
-      - { name: kicker, type: string, label: Publisher, required: true }
-      - { name: date, type: date, label: Date, required: true }
-      - { name: meta, type: string, label: Author lines, list: true }
-      - { name: sub, type: text, label: Short summary }
-      - { name: url, type: string, label: Article link }
-      - { name: ctaLabel, type: string, label: Link text, default: Read the full article }
-      - { name: photo, component: image }
-      - { name: period, type: string, label: Period, hidden: true }
-      - { name: body, type: text, label: Full text on this site (one box per paragraph), list: true }
-      - { name: pin, type: boolean, label: Pin to top }
-
-  - name: news
-    label: News
-    type: file
-    path: content/news.json
-    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-    fields:
-      - { name: title, component: title }
-      - { name: id, component: id }
-      - { name: kicker, type: string, label: News outlet, required: true }
-      - { name: date, type: date, label: Date, required: true }
-      - { name: url, type: string, label: Article link, required: true }
-      - { name: ctaLabel, type: string, label: Link text, default: Read the article }
-      - { name: sub, type: text, label: Short summary }
-      - { name: photo, component: image }
-      - { name: pin, type: boolean, label: Pin to top }
-
-  - name: projects
-    label: Projects (What We Do)
-    type: file
-    path: content/projects.json
-    list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
-    fields:
-      - { name: name, type: string, label: Full name, required: true }
-      - { name: label, type: string, label: Short name, required: true }
-      - { name: slug, component: id }
-      - name: pillar
-        type: select
-        label: Pillar
-        required: true
-        options:
-          values:
-            - { value: policy, label: Policy advocacy }
-            - { value: community, label: Community organizing }
-            - { value: democracy, label: Inclusive democracy }
-      - { name: tagline, type: text, label: Tagline }
-      - { name: about, type: text, label: About (one box per paragraph), list: true }
-      - { name: period, type: string, label: Period }
-      - { name: partners, type: string, label: Partners }
-      - { name: url, type: string, label: Link }
-      - { name: cta, type: string, label: Link text }
-      - { name: logo, component: image, label: Logo, description: Square PNG works best. }
-
-  - name: project-pages
-    label: Project pages (Impact feed)
-    type: file
-    path: content/project-pages.json
-    list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
-    fields:
-      - { name: title, component: title }
-      - { name: id, component: id }
-      - { name: kicker, type: string, label: Label, required: true }
-      - { name: sub, type: text, label: Short summary }
-      - { name: url, type: string, label: Page link }
-      - { name: ctaLabel, type: string, label: Link text }
-      - { name: sort, type: date, label: Order date }
-      - { name: pin, type: boolean, label: Pin to top }
-
-  - name: site
-    label: Video and partner map
-    type: file
-    path: content/site.json
-    fields:
-      - { name: youtubeChannel, type: string, label: YouTube channel link }
-      - { name: homeVideoId, type: string, label: Homepage video ID }
-      - { name: volunteers, component: region, label: Volunteer regions, options: { multiple: true, values: [I, CAR, II, III, NCR, IV-A, MIMAROPA, V, VI, VII, VIII, IX, X, XI, XII, XIII, BARMM] } }
-      - name: orgs
-        type: object
-        label: Partner organizations
-        list: { collapsible: { collapsed: true, summary: "{fields.name}" } }
-        fields:
-          - { name: name, type: string, label: Name, required: true }
-          - { name: region, component: region, required: true }
-          - { name: logo, type: image, label: Logo, options: { media: orgs } }
-          - { name: url, type: string, label: Website }
+    - name: name
+      type: string
+      label: Name
+      required: true
+    - name: region
+      component: region
+      required: true
+    - name: logo
+      type: image
+      label: Logo
+      options:
+        media: orgs
+    - name: url
+      type: string
+      label: Website
